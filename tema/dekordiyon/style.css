@@ -1,0 +1,12 @@
+/*
+Theme Name: Dekordiyon
+Theme URI: https://www.dekordiyon.com/
+Author: Dekordiyon
+Description: Dekordiyon için eklentisiz, hızlı ve sade özel tema. Site işlevleri (SEO, reklam, schema) "dekordiyon-site" site eklentisindedir.
+Version: 0.1.0
+Requires at least: 6.6
+Requires PHP: 8.1
+License: Proprietary
+Text Domain: dekordiyon
+*/
+/* Stiller assets/css/main.css içinde, kritik kısmı satır içi yüklenir. */
