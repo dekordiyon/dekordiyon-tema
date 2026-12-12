@@ -37,6 +37,10 @@ function dkds_varsayilanlar(): array {
 		'cf_token'        => '',
 		'cerez_bilgi'     => 1,
 		'seo_ayrac'       => '-',
+		'ekip_modu'       => 1,
+		'ekip_ad'         => 'Dekordiyon Yayın Ekibi',
+		'ekip_bio'        => 'Ev dekorasyonu, mobilya ve inşaat alanında uzman bakış açısıyla fikirler paylaşıyoruz.',
+		'ekip_url'        => '',
 		'video_baslik'    => 'Videolu Anlatımlar',
 		'videolar'        => [ [ '', '' ], [ '', '' ], [ '', '' ] ],
 		'ucretli'         => '',
@@ -103,6 +107,10 @@ function dkds_temizle( $g ): array {
 		$y['cf_token']    = preg_replace( '/[^a-f0-9]/', '', strtolower( (string) ( $g['cf_token'] ?? '' ) ) );
 		$y['cerez_bilgi'] = empty( $g['cerez_bilgi'] ) ? 0 : 1;
 		$y['seo_ayrac']   = sanitize_text_field( $g['seo_ayrac'] ?? '-' ) ?: '-';
+		$y['ekip_modu']   = empty( $g['ekip_modu'] ) ? 0 : 1;
+		$y['ekip_ad']     = sanitize_text_field( $g['ekip_ad'] ?? '' );
+		$y['ekip_bio']    = sanitize_textarea_field( $g['ekip_bio'] ?? '' );
+		$y['ekip_url']    = esc_url_raw( trim( (string) ( $g['ekip_url'] ?? '' ) ) );
 	}
 	if ( 'reklam' === $sekme ) {
 		$y['adsense_pub']    = preg_replace( '/[^a-z0-9-]/', '', strtolower( (string) ( $g['adsense_pub'] ?? '' ) ) );
@@ -198,6 +206,10 @@ function dkds_panel(): void {
 		$metin( 'cf_token', 'Cloudflare Web Analytics anahtarı', 'Cloudflare panelinde otomatik ekleme açıksa boş bırakın.', 'text' );
 		$kutu( 'cerez_bilgi', 'Çerez bilgilendirmesi', 'Türkiye ziyaretçileri için alt köşede küçük bilgilendirme göster (AB ziyaretçilerine Google onay penceresi çıkar).' );
 		$metin( 'seo_ayrac', 'Başlık ayıracı', 'Örn. - veya |', 'text' );
+		$kutu( 'ekip_modu', 'Yazar imzası', 'Tüm yazılarda "Yayın Ekibi" imzası kullan (fotoğraf yerine logo). Kapatılırsa her yazarın kendi profili görünür.' );
+		$metin( 'ekip_ad', 'Ekip adı', '', 'text' );
+		$alan( 'ekip_bio', 'Ekip açıklaması', 'Yazar kutusunda görünür.', 2 );
+		$metin( 'ekip_url', 'Ekip bağlantısı', 'Boş bırakılırsa /hakkimizda/' );
 	}
 
 	if ( 'reklam' === $sekme ) {

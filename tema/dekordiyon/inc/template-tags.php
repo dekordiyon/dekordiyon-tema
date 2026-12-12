@@ -116,7 +116,7 @@ function dkd_kart( $post = null, bool $okuma = true ): void {
 		<div class="th"><?php echo dkd_gorsel( $post, 'dkd-kart', false, '(min-width:1001px) 360px, (min-width:701px) 45vw, 92vw' ); // phpcs:ignore ?></div>
 		<?php if ( $kat ) : ?><span class="lbl"><?php echo esc_html( $kat->name ); ?></span><?php endif; ?>
 		<h3><?php echo esc_html( get_the_title( $post ) ); ?></h3>
-		<?php if ( $okuma ) : ?><div class="meta"><?php echo esc_html( get_the_author_meta( 'display_name', $post->post_author ) . ' · ' . dkd_okuma( $post ) . ' dk okuma' ); ?></div><?php endif; ?>
+		<?php if ( $okuma ) : ?><div class="meta"><?php echo esc_html( dkd_yazar( (int) $post->post_author )['ad'] . ' · ' . dkd_okuma( $post ) . ' dk okuma' ); ?></div><?php endif; ?>
 	</a>
 	<?php
 }
@@ -142,13 +142,42 @@ function dkd_tarih( $post = null, bool $guncel = false ): string {
 	return $guncel ? get_the_modified_date( 'j F Y', $post ) : get_the_date( 'j F Y', $post );
 }
 
-/** Yazar fotoğrafı: profildeki "Yazar fotoğrafı" (site eklentisi). Gravatar kullanılmaz: dış istek yok. */
+/**
+ * Yazar bilgisi. "Yayın ekibi" modu açıksa (varsayılan) tüm yazılarda tek imza kullanılır:
+ * ad, açıklama panelden; fotoğraf olarak site simgesi (logo).
+ */
+function dkd_yazar( int $yazar = 0 ): array {
+	$yazar = $yazar ?: (int) get_post_field( 'post_author', get_the_ID() );
+	if ( dkd_ayar( 'ekip_modu', 1 ) ) {
+		return [
+			'ekip'  => true,
+			'ad'    => (string) dkd_ayar( 'ekip_ad', 'Dekordiyon Yayın Ekibi' ),
+			'unvan' => '',
+			'bio'   => (string) dkd_ayar( 'ekip_bio', 'Ev dekorasyonu, mobilya ve inşaat alanında uzman bakış açısıyla fikirler paylaşıyoruz.' ),
+			'url'   => (string) dkd_ayar( 'ekip_url', home_url( '/hakkimizda/' ) ),
+		];
+	}
+	return [
+		'ekip'  => false,
+		'ad'    => (string) get_the_author_meta( 'display_name', $yazar ),
+		'unvan' => (string) get_user_meta( $yazar, 'dkd_unvan', true ),
+		'bio'   => (string) get_the_author_meta( 'description', $yazar ),
+		'url'   => get_author_posts_url( $yazar ),
+		'id'    => $yazar,
+	];
+}
+
+/** Yazar fotoğrafı: ekip modunda logo simgesi; değilse profildeki fotoğraf. Gravatar yok: dış istek yok. */
 function dkd_yazar_foto( int $yazar, int $boyut = 80 ): string {
+	$b = dkd_yazar( $yazar );
+	if ( $b['ekip'] ) {
+		return sprintf( '<img class="av lav" src="%s" width="%2$d" height="%2$d" alt="" loading="lazy" decoding="async">', esc_url( DKD_URI . '/assets/img/ikon.svg' ), $boyut );
+	}
 	$id = (int) get_user_meta( $yazar, 'dkd_foto', true );
 	if ( $id ) {
 		return wp_get_attachment_image( $id, [ $boyut, $boyut ], false, [ 'class' => 'av', 'loading' => 'lazy', 'decoding' => 'async', 'alt' => '' ] );
 	}
-	return '<span class="av" aria-hidden="true">' . esc_html( mb_substr( get_the_author_meta( 'display_name', $yazar ), 0, 1 ) ) . '</span>';
+	return '<span class="av" aria-hidden="true">' . esc_html( mb_substr( $b['ad'], 0, 1 ) ) . '</span>';
 }
 
 /** Sayfalama. */

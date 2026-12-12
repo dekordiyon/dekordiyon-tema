@@ -10,7 +10,8 @@ while ( have_posts() ) :
 	the_post();
 	$kat     = dkd_kategori();
 	$yazar   = (int) get_the_author_meta( 'ID' );
-	$unvan   = (string) get_the_author_meta( 'dkd_unvan' );
+	$imza    = dkd_yazar( $yazar );
+	$unvan   = $imza['unvan'];
 	$guncel  = get_the_modified_time( 'U' ) - get_the_time( 'U' ) > DAY_IN_SECONDS;
 	// İçerik önce işlenir: İçindekiler listesi H2'lerden çıkarılır.
 	$icerik  = apply_filters( 'the_content', get_the_content() ); // phpcs:ignore WordPress.NamingConventions
@@ -43,7 +44,7 @@ while ( have_posts() ) :
 			<div class="by">
 				<?php echo dkd_yazar_foto( $yazar, 44 ); // phpcs:ignore ?>
 				<div>
-					<b><a href="<?php echo esc_url( get_author_posts_url( $yazar ) ); ?>" rel="author"><?php the_author(); ?></a></b>
+					<b><a href="<?php echo esc_url( $imza['url'] ); ?>" rel="author"><?php echo esc_html( $imza['ad'] ); ?></a></b>
 					<span class="meta"><?php
 						$bilgi = array_filter( [
 							$unvan,

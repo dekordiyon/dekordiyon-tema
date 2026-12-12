@@ -128,6 +128,7 @@ aside.yan{display:none}
 html.sepya body.single{--bg:#F4ECDD;--ink:#3B2F23;--mute:#6f604f;--sand:#EADFCB;--line:#dccfb7}
 html.koyu body.single{--bg:#15181D;--ink:#E6E8EB;--mute:#A3AAB5;--sand:#1F242B;--line:#2E353F;--navy:#9DB8D9}
 .hd{--bg:#fff;--ink:#111827;--mute:#4B5563;--navy:#0E2A47;--line:#E5E7EB;color:var(--ink)}
+.lav{border-radius:var(--r)!important}
 .av{display:grid;place-items:center;background:var(--navy);color:#fff;font:600 18px var(--serif)}
 /* Video kutusu: tıklanana kadar yalnızca küçük resim yüklenir */
 .video{margin:24px 0}

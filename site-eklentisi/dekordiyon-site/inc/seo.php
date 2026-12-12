@@ -178,12 +178,14 @@ add_action( 'wp_head', function () {
 			'dateModified'     => get_the_modified_date( DATE_W3C, $id ),
 			'mainEntityOfPage' => get_permalink( $id ),
 			'inLanguage'       => 'tr-TR',
-			'author'           => [
-				'@type' => 'Person',
-				'name'  => get_the_author_meta( 'display_name', $yazar ),
-				'url'   => get_author_posts_url( $yazar ),
-				'jobTitle' => (string) get_user_meta( $yazar, 'dkd_unvan', true ) ?: null,
-			],
+			'author'           => function_exists( 'dkd_yazar' ) && dkd_yazar( $yazar )['ekip']
+				? [ '@type' => 'Organization', 'name' => dkd_yazar( $yazar )['ad'], 'url' => dkd_yazar( $yazar )['url'] ]
+				: [
+					'@type'    => 'Person',
+					'name'     => get_the_author_meta( 'display_name', $yazar ),
+					'url'      => get_author_posts_url( $yazar ),
+					'jobTitle' => (string) get_user_meta( $yazar, 'dkd_unvan', true ) ?: null,
+				],
 			'publisher'        => [ '@id' => home_url( '/#kurulus' ) ],
 			'isPartOf'         => [ '@id' => home_url( '/#site' ) ],
 		];

@@ -7,13 +7,15 @@ dekordiyon.com için eklentisiz, hızlı WordPress altyapısı.
 
 ## Kurulum (önce test kopyasında)
 
-1. `tema/dekordiyon` klasörünü `wp-content/themes/` içine kopyalayın.
-2. `site-eklentisi/dekordiyon-site.php` dosyasını ve `site-eklentisi/dekordiyon-site/` klasörünü `wp-content/mu-plugins/` içine kopyalayın (klasör yoksa oluşturun).
-3. Görünüm › Temalar'dan Dekordiyon'u etkinleştirin. Hesaplama Araçları (4 araç sayfası) ve Kategoriler sayfası otomatik oluşur.
+1. Eklentiler › Yeni ekle › Eklenti yükle: `dekordiyon-site.zip` yükleyip etkinleştirin.
+2. Görünüm › Temalar › Yeni ekle › Tema yükle: `dekordiyon-tema.zip` yükleyip etkinleştirin.
+3. Tema etkinleşince Hesaplama Araçları (4 araç sayfası) ve Kategoriler sayfası otomatik oluşur.
 4. Ayarlar › Dekordiyon: reklam alanları, sosyal hesaplar, GA4, video bandı, altbilgi bağlantıları, yönlendirmeler, hesaplama değerleri.
 5. Ayarlar › Dekordiyon › Aktarım: Rank Math SEO verileri ve yönlendirmeleri (Rank Math'i kaldırmadan önce).
 6. Menüler: Görünüm › Menüler'de "Ana menü" ve isteğe bağlı "Mobil menü".
-7. Kullanıcılar › Profil: Unvan, fotoğraf ve biyografi (yazar kutusu).
+7. Yazar imzası: varsayılan olarak tüm yazılarda "Dekordiyon Yayın Ekibi" ve logo görünür (Ayarlar › Dekordiyon › Genel). Kapatılırsa Kullanıcılar › Profil'deki unvan, fotoğraf ve biyografi kullanılır.
+
+Zip dosyaları: `site-eklentisi` için kök klasör `dekordiyon-site/`, tema için `dekordiyon/`.
 
 ## LiteSpeed önbelleği (eklentisiz)
 

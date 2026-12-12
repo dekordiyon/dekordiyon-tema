@@ -35,7 +35,7 @@ if ( $one->post_count < 4 ) {
 					<div class="box">
 						<?php if ( $kat ) : ?><span class="lbl"><?php echo esc_html( $kat->name ); ?></span><?php endif; ?>
 						<h2><?php the_title(); ?></h2>
-						<div class="meta"><?php echo esc_html( get_the_author() . ' · ' . get_the_date() ); ?></div>
+						<div class="meta"><?php echo esc_html( dkd_yazar()['ad'] . ' · ' . get_the_date() ); ?></div>
 					</div>
 				</a>
 				<div class="smalls">
@@ -45,7 +45,7 @@ if ( $one->post_count < 4 ) {
 					<div>
 						<?php if ( $kat ) : ?><span class="lbl"><?php echo esc_html( $kat->name ); ?></span><?php endif; ?>
 						<h3><?php the_title(); ?></h3>
-						<div class="meta"><?php echo esc_html( get_the_author() . ' · ' . get_the_date( 'j F' ) ); ?></div>
+						<div class="meta"><?php echo esc_html( dkd_yazar()['ad'] . ' · ' . get_the_date( 'j F' ) ); ?></div>
 					</div>
 				</a>
 				<?php
