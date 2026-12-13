@@ -8,7 +8,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'DKD_VER', '0.1.1' );
+define( 'DKD_VER', '0.1.2' );
 define( 'DKD_DIR', get_template_directory() );
 define( 'DKD_URI', get_template_directory_uri() );
 

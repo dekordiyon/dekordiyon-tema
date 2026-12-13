@@ -36,7 +36,8 @@
 		<nav class="nav" aria-label="Kategoriler">
 			<?php
 			if ( has_nav_menu( 'ana' ) ) {
-				echo wp_kses_post( strip_tags( (string) wp_nav_menu( [ 'theme_location' => 'ana', 'container' => false, 'depth' => 1, 'echo' => false, 'items_wrap' => '%3$s' ] ), '<a>' ) );
+				// İki seviye: alt menüler masaüstünde üzerine gelince/odaklanınca açılır (JavaScript yok).
+				wp_nav_menu( [ 'theme_location' => 'ana', 'container' => false, 'depth' => 2, 'menu_class' => 'nv' ] );
 			}
 			?>
 		</nav>
