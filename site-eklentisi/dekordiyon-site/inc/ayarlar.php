@@ -44,7 +44,6 @@ function dkds_varsayilanlar(): array {
 		'video_baslik'    => 'Videolu Anlatımlar',
 		'videolar'        => [ [ '', '' ], [ '', '' ], [ '', '' ] ],
 		'ucretli'         => '',
-		'yonlendirmeler'  => '',
 		'reklamlar'       => [],
 		'hesap'           => [],
 	];
@@ -137,7 +136,8 @@ function dkds_temizle( $g ): array {
 			$y['videolar'][] = [ esc_url_raw( trim( (string) ( $g['videolar'][ $i ][0] ?? '' ) ) ), sanitize_text_field( $g['videolar'][ $i ][1] ?? '' ) ];
 		}
 		$y['ucretli']        = sanitize_textarea_field( $g['ucretli'] ?? '' );
-		$y['yonlendirmeler'] = sanitize_textarea_field( $g['yonlendirmeler'] ?? '' );
+		dkds_yonlendirme_kaydet( sanitize_textarea_field( $g['yonlendirmeler'] ?? '' ) );
+		unset( $y['yonlendirmeler'] );
 	}
 	if ( 'hesap' === $sekme ) {
 		$y['hesap'] = [];
@@ -161,6 +161,7 @@ function dkds_panel(): void {
 	$sekme    = sanitize_key( $_GET['sekme'] ?? 'genel' ); // phpcs:ignore WordPress.Security.NonceVerification
 	$sekme    = isset( $sekmeler[ $sekme ] ) ? $sekme : 'genel';
 	$a        = wp_parse_args( (array) get_option( 'dkds_ayarlar', [] ), dkds_varsayilanlar() );
+	$a['yonlendirmeler'] = 'icerik' === $sekme ? dkds_yonlendirme_metni() : '';
 	$ad       = fn( $k ) => 'dkds_ayarlar[' . $k . ']';
 	echo '<div class="wrap"><h1>Dekordiyon</h1><nav class="nav-tab-wrapper">';
 	foreach ( $sekmeler as $k => $etiket ) {

@@ -78,10 +78,8 @@ add_action( 'admin_post_dkds_aktar', function () {
 
 /** Yönlendirme listesine satır ekler (tekrar edenleri atlar). */
 function dkds_yonlendirme_ekle( array $satirlar, string $not = '' ): void {
-	$a     = (array) get_option( 'dkds_ayarlar', [] );
-	$mevcut = (string) ( $a['yonlendirmeler'] ?? '' );
-	$var   = function_exists( 'dkds_yonlendirme_listesi' ) ? dkds_yonlendirme_listesi() : [];
-	$ekle  = [];
+	$var  = dkds_yonlendirme_listesi();
+	$ekle = [];
 	foreach ( $satirlar as $s ) {
 		$eski = dkds_yol_normal( strtok( $s, ' ' ) );
 		if ( ! isset( $var[ $eski ] ) ) {
@@ -89,12 +87,9 @@ function dkds_yonlendirme_ekle( array $satirlar, string $not = '' ): void {
 			$var[ $eski ] = true;
 		}
 	}
-	if ( ! $ekle ) {
-		return;
+	if ( $ekle ) {
+		dkds_yonlendirme_kaydet( trim( dkds_yonlendirme_metni() . "\n" . ( $not ? $not . "\n" : '' ) . implode( "\n", $ekle ) ) );
 	}
-	$a['yonlendirmeler'] = trim( $mevcut . "\n" . ( $not ? $not . "\n" : '' ) . implode( "\n", $ekle ) );
-	update_option( 'dkds_ayarlar', $a );
-	wp_cache_delete( 'dkds_yon', 'dkds' );
 }
 
 // Kategori adresi (kısa adı ya da üst kategorisi) değişirse eski adres otomatik 301 ile yeni adrese yönlenir.
